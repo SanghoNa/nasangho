@@ -10,18 +10,213 @@ createdAt: 2025-08-27
 
 import ProjectImage from "../../components/project/ProjectImage.astro";
 import ProjectText from "../../components/project/ProjectText.astro";
+import ProjectColumns from "../../components/project/ProjectColumns.astro";
 
 <ProjectImage
-  src="/images/alineardot/title.jpg"
+  src="/images/alineardot/title.png"
   alt="A Linear Dot"
   width="80%"
   mobileWidth="100%"
-  caption="Whale, Experimental graphic, 2016"
+  marginBottom="20px"
+  mobileMarginBottom="20px"
+/>
+
+<ProjectText align="left" width="80%" size="large">
+
+Solo Exhibition<br />
+# 선형 점/ A Linear Dot
+
+Depthend2 Gallery <br />
+25.08.27 – 08.31
+
+Artworks<br />
+Na, Sangho
+
+Choreography<br />
+Na, IlHwa
+
+</ProjectText>
+
+<ProjectImage
+  src="/images/alineardot/danceComp.jpg"
+  alt="A Linear Dot"
+  width="80%"
+  mobileWidth="100%"
+  marginBottom="60px"
+  mobileMarginBottom="60px"
+/>
+
+<ProjectColumns
+  width="80%"
+  mobileWidth="100%"
+  columns={2}
+  gap="30px"
+  marginBottom="40px"
+  mobileMarginBottom="40px"
+>
+
+  <ProjectImage
+    src="/images/alineardot/poseLines-A1.jpg"
+    width="100%"
+    mobileWidth="100%"
+    caption="frame-pose lines / 03′:57″:21f / 418frames / every 17f out of 713f
+    print on paper / A1 594 x 841"
+    captionAlign="right"
+    marginBottom="20px"
+    mobileMarginBottom="20px"
+  />
+
+  <ProjectImage
+    src="/images/alineardot/poseLinesCNVX-A1.jpg"
+    width="100%"
+    mobileWidth="100%"
+    caption="Wframe – pose lines CNVX / 280frames / every 26f out of 7131f
+    print on paper / A1 594 x 841"
+    captionAlign="right"
+    marginBottom="20px"
+    mobileMarginBottom="20px"
+  />
+
+</ProjectColumns>
+
+<ProjectImage
+  src="/images/alineardot/poseLinesVisbility-A1-st.jpg"
+  alt="A Linear Dot"
+  width="80%"
+  mobileWidth="100%"
+  caption="fullBody-pose lines visibility / 04':11″:04f / 348frames / every 22f out of 7543f
+    print on paper / custom size"
+  captionAlign="right"
+  marginBottom="40px"
+  mobileMarginBottom="40px"
 />
 
 
-# Description
+<ProjectColumns
+  width="80%"
+  mobileWidth="100%"
+  columns={2}
+  gap="30px"
+  marginBottom="20px"
+  mobileMarginBottom="20px"
+>
 
-선형 점 A Linear Dot. Depthend2 Gallery, 25.08.27 – 08.31
+  <ProjectImage
+    src="/images/alineardot/poseLineDelaunay-A1.jpg"
+    width="100%"
+    mobileWidth="100%"
+    caption="frame2-pose lines delaunay / 09′:04″:06f / 100frames / every 163f out of 16325f
+    print on paper / A1 594 x 841"
+    captionAlign="right"
+    marginBottom="20px"
+     mobileMarginBottom="20px"
+  />
 
-Artworks Na, Sangho / Choreography Na, IlHwa
+  <ProjectImage
+    src="/images/alineardot/poseGridDot-A1.jpg"
+    width="100%"
+    mobileWidth="100%"
+    caption="frame2-pose grid dots / 09′:04″:06f / 100frames / every 163f out of 16325f
+    print on paper / A1 594 x 841"
+    captionAlign="right"
+    marginBottom="20px"
+    mobileMarginBottom="20px"
+  />
+
+</ProjectColumns>
+
+<ProjectImage
+  src="/images/alineardot/poseGradient_wideB-A1.jpg"
+  alt="A Linear Dot"
+  width="80%"
+  mobileWidth="100%"
+  caption="limitedSpace-pose CNVXH color / 04':01″:19f / 306frames / random index
+  print on paper / A1 841 x 594"
+  captionAlign="right"
+  marginBottom="40px"
+  mobileMarginBottom="40px"
+/>
+
+<ProjectColumns
+  width="80%"
+  mobileWidth="100%"
+  columns={2}
+  gap="30px"
+  marginBottom="20px"
+  mobileMarginBottom="20px"
+>
+
+  <ProjectImage
+    src="/images/alineardot/poseColor-A1.jpg"
+    width="100%"
+    mobileWidth="100%"
+    caption="limiedSpace-pose CNVXH color2 / 04′:01″:19f / 308frames / random index
+    print on paper / A1 594 x 841"
+    captionAlign="right"
+    marginBottom="20px"
+     mobileMarginBottom="20px"
+  />
+
+  <ProjectImage
+    src="/images/alineardot/poseDataSqTreemap-A1.jpg"
+    width="100%"
+    mobileWidth="100%"
+    caption="frame2-pose data sq treemap / 09′:04″:06f / 100frames / every 163f out of 16325f
+    print on paper / A1 594 x 841"
+    captionAlign="right"
+    marginBottom="20px"
+    mobileMarginBottom="20px"
+  />
+
+</ProjectColumns>
+
+<ProjectColumns
+  width="80%"
+  mobileWidth="100%"
+  columns={2}
+  gap="30px"
+  marginBottom="20px"
+  mobileMarginBottom="20px"
+>
+
+  <ProjectImage
+    src="/images/alineardot/poseLineDelaunay_photoA-A2.jpg"
+    width="100%"
+    mobileWidth="100%"
+    caption="frame2-pose line delaunay_photoA / 09′:04″:06f / 01′:05″:03f / 1953th frame
+    print on paper / A2 420 x 594"
+    captionAlign="right"
+    marginBottom="20px"
+     mobileMarginBottom="20px"
+  />
+
+  <ProjectImage
+    src="/images/alineardot/poseLineDelaunay_photoB-A2.jpg"
+    width="100%"
+    mobileWidth="100%"
+    caption="frame2-pose line delaunay_photoB / 09′:04″:06f / 03′:38″:03f / 6543th frame
+    print on paper / A2 420 x 594"
+    captionAlign="right"
+    marginBottom="20px"
+    mobileMarginBottom="20px"
+  />
+
+</ProjectColumns>
+
+<ProjectImage
+  src="/images/alineardot/exhibitionHall_01.jpg"
+  alt="A Linear Dot"
+  width="80%"
+  mobileWidth="100%"
+  marginBottom="40px"
+  mobileMarginBottom="40px"
+/>
+
+<ProjectImage
+  src="/images/alineardot/exhibitionHall_00.jpg"
+  alt="A Linear Dot"
+  width="80%"
+  mobileWidth="100%"
+  marginBottom="40px"
+  mobileMarginBottom="40px"
+/>

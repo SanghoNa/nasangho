@@ -8,10 +8,155 @@ featured: true
 createdAt: 2023-05-22
 ---
 
-# Description
+import ProjectImage from "../../components/project/ProjectImage.astro";
+import ProjectText from "../../components/project/ProjectText.astro";
+import ProjectColumns from "../../components/project/ProjectColumns.astro";
+import ProjectVideo from "../../components/project/ProjectVideo.astro";
 
-애매함의 거리 A Distance of Ambiguity. solo exhibition, Gallery Blanc, 23.05.22 ~ 30
+<ProjectVideo
+  url="https://vimeo.com/886735660?fl=pl&fe=cm" 
+  width="80%" 
+  mobileWidth="100%"
+/>
 
+<ProjectColumns
+  width="80%"
+  mobileWidth="100%"
+  columns={2}
+  columnWidths="1fr 3fr"
+  gap="30px"
+  marginBottom="40px"
+  mobileMarginBottom="40px"
+>
+  <ProjectImage
+    src="/images/distanceofambiguity/AD_title.png"
+    width="100%"
+    mobileWidth="50%"
+    marginBottom="0px"
+  />
+
+  <ProjectText
+    width="100%"
+    mobileWidth="100%"
+  >
+
+# 애매함의 거리 <br />A Distance of Ambiguity
+
+solo exhibition<br />
+Gallery Blanc / 23.05.22 ~ 30
+
+  </ProjectText>
+</ProjectColumns>
+
+{/* 비디오 샘플. 
+<ProjectVideo
+  url="https://vimeo.com/123456789"
+  width="70%"
+  mobileWidth="100%"
+  ratio="16 / 9"
+  marginBottom="100px"
+/>
+*/}
+
+<ProjectColumns
+  width="80%"
+  mobileWidth="100%"
+  columns={2}
+  gap="30px"
+  marginBottom="40px"
+  mobileMarginBottom="40px"
+>
+
+  <ProjectImage
+    src="/images/distanceofambiguity/flowRects.jpg"
+    width="100%"
+    mobileWidth="100%"
+    caption="흐르는 사각형들2  Flowing rectangles2/ A1(594×841) print on paper"
+    marginBottom="20px"
+    mobileMarginBottom="20px"
+  />
+
+  <ProjectImage
+    src="/images/distanceofambiguity/BezierLines.jpg"
+    width="100%"
+    mobileWidth="100%"
+    caption="베지어 곡선들 Bezier curves / A1(594×841) print on paper  "
+    marginBottom="20px"
+    mobileMarginBottom="20px"
+  />
+
+</ProjectColumns>
+
+<ProjectColumns
+  width="80%"
+  mobileWidth="100%"
+  columns={2}
+  gap="30px"
+  marginBottom="40px"
+  mobileMarginBottom="40px"
+>
+
+  <ProjectImage
+    src="/images/distanceofambiguity/20000points.jpg"
+    width="100%"
+    mobileWidth="100%"
+    caption="20000개의 점 20000 points/ A1(594×841) print on paper"
+    marginBottom="20px"
+    mobileMarginBottom="20px"
+  />
+
+  <ProjectImage
+    src="/images/distanceofambiguity/dropPixels.jpg"
+    width="100%"
+    mobileWidth="100%"
+    caption="떨어지는 픽셀들  falling pixels/ A1(594×841) print on paper"
+    marginBottom="20px"
+    mobileMarginBottom="20px"
+  />
+
+</ProjectColumns>
+
+<ProjectColumns
+  width="80%"
+  mobileWidth="100%"
+  columns={2}
+  gap="30px"
+  marginBottom="40px"
+  mobileMarginBottom="40px"
+>
+
+  <ProjectImage
+    src="/images/distanceofambiguity/fur.jpg"
+    width="100%"
+    mobileWidth="100%"
+    caption="털 fur / A1(594×841) print on paper"
+    marginBottom="20px"
+    mobileMarginBottom="20px"
+  />
+
+  <ProjectImage
+    src="/images/distanceofambiguity/freeCurves.jpg"
+    width="100%"
+    mobileWidth="100%"
+    caption="자유곡선들 free curves / A1(594×841) print on paper"
+    marginBottom="20px"
+    mobileMarginBottom="20px"
+  />
+
+</ProjectColumns>
+
+<ProjectColumns
+  width="80%"
+  mobileWidth="100%"
+  columns={2}
+  gap="30px"
+  marginBottom="40px"
+  mobileMarginBottom="40px"
+>
+  <ProjectText
+    width="100%"
+    mobileWidth="100%"
+  >
 
 이해하기 위한 거리. 나무를 보지 말고 숲을 보라는 말은 작은 부분에 집착하여 전체를 보지 못하게 됨을 경계하라는 의미였겠으나 큰 그림을 보아야 할 때도 반대로 미치도록 부분에 집착하여야 할 때도 있다. 마치 거대 우주의 생성과 천체의 움직임을 이해하려는 것과 미시세계에서의 이해하지 못할 움직임을 알아내고자 하는 것처럼. 미세하게 우리를 이루고 있는 아주 작은 것들을 보자. 더욱더 극렬하게 아무 의미 없어 보이는 작은 것들을 보자. 제임스 웹 카메라가 가져다주는 신비스러운 시간의 중첩도 웅장하지만, 당신의 집 앞 보도블록 사이에 껴있는 작은 식물의 잎은 더욱더 밀도 있고 에너지로 가득 차 있다. 이 정도의 전체와 부분의 거리. 이 계산 할 수도 없는 말도 안 되는 거리. 이해하기 위한 거리. 어느 쪽에 서야 할지 모르는 애매함의 거리다. 
 
@@ -20,8 +165,141 @@ createdAt: 2023-05-22
 ‘애매함의 거리’ 전시에서 이야기하고 싶은 것은 이러한 ‘거리’에 있다. 작품에 등장하는 밀도 있는 군집을 통해 만들어진 이미지들은 사실 큰 의미가 없다. 분명하게 보이던 이미지들이 특정할 수 없는 애매한 거리에서 어느새인가 우리 눈에서 사라지고 복잡하고도 명료한 기초적인 조형만 남는다. 컴퓨터 프로그래밍 언어로 만들어진 알고리드믹 이미지는 손으로 그려낸 그림과는 다른 밀도와 조형적 특성으로 새로운 경험을 안겨준다. 복잡하고 난해한 해석은 뒤로하고 조금만 가까이에서 보자. 전체를 이루고 있는 아주 작은 군집을 보자. 무작위적으로 보이나 논리적인 구조로 만들어진 작은 요소들을 보자. 때로는 아주 작은 것들이 더 중요할 때가 있다. 
 
 
+  </ProjectText>
+
+  <ProjectText
+    width="100%"
+    mobileWidth="100%"
+  >
+
 The distance for understanding. The saying, “Don’t look at the trees, but see the forest,” warns against fixating on small details and missing the bigger picture. However, there are also times when you need to obsess over the details to the point of madness, especially when you have to understand the whole by fixating on the parts. It’s like trying to comprehend the creation of the vast universe and the movements of celestial bodies, or trying to uncover the inexplicable movements in the microcosm. Let’s look at the very small things that make us. Let’s scrutinize even the seemingly insignificant little things more intensely. The overlapping of mysterious moments captured by James Webb’s camera is grand, but the small leaves nestled between the pavement blocks in front of your house are even denser and full of energy. The distance between the whole and the parts, a distance that is impossibly calculable. The distance for understanding. It’s the ambiguous distance of not knowing which side to stand on.
 
 It seems like a time has come to pay attention to things that appear meaningless, much like a distant background. Rather than focusing on the protagonist who always receives love, attention is given to the surrounding shadows that make the protagonist shine. These are beings that quietly carry out their tasks, like the background, rather than something flashy and beautiful. Instead of praising the prominent singer, admiration is directed towards the backup dancers who make them stand out. Instead of young and capable individuals, attention is given to the ordinary elderly people in the neighborhood who finish their life’s work and organize their lives. The affection leans towards simple and useful tools with stains of use, rather than pretty things that don’t work. It’s about the distance between expensive luxury items representing an extravagant value that not everyone can use and simple, truthful items like needles or anchovy side dishes that represent genuine necessity. I contemplate from which distance I am facing these observations.
 
 What I want to discuss in the “Distance of Ambiguity” exhibition lies in this concept of ‘distance.’ The images created through dense clusters in the artworks don’t actually hold significant meaning. Images that were once clear suddenly disappear from our eyes in an indistinct distance, leaving behind complex yet clear fundamental forms. Algorithmic images created with computer programming languages offer a new experience with different density and formal characteristics compared to hand-drawn pictures. Let’s set aside complex and obscure interpretations and take a closer look. Let’s examine the very small clusters that make up the whole. Let’s observe the small elements created seemingly randomly but with a logical structure. Sometimes, the very small things can be more important.  
+
+  </ProjectText>
+</ProjectColumns>
+
+
+<ProjectColumns
+  width="60%"
+  mobileWidth="100%"
+  columns={2}
+  gap="0px"
+  marginBottom="0px"
+  mobileMarginBottom="20px"
+>
+
+  <ProjectImage
+    src="/images/distanceofambiguity/bezier_parts.jpg"
+    width="100%"
+    mobileWidth="100%"
+    marginBottom="0px"
+    mobileMarginBottom="0px"
+  />
+
+  <ProjectImage
+    src="/images/distanceofambiguity/flowRects_parts.jpg"
+    width="100%"
+    mobileWidth="100%"
+    marginBottom="0px"
+    mobileMarginBottom="0px"
+  />
+
+</ProjectColumns>
+
+<ProjectColumns
+  width="60%"
+  mobileWidth="100%"
+  columns={2}
+  gap="0px"
+  marginBottom="60px"
+  mobileMarginBottom="60px"
+>
+
+  <ProjectImage
+    src="/images/distanceofambiguity/freeCurves_parts.jpg"
+    width="100%"
+    mobileWidth="100%"
+    marginBottom="0px"
+    mobileMarginBottom="0px"
+  />
+
+  <ProjectImage
+    src="/images/distanceofambiguity/fur_parts.jpg"
+    width="100%"
+    mobileWidth="100%"
+    marginBottom="0px"
+    mobileMarginBottom="0px"
+  />
+
+</ProjectColumns>
+
+
+<ProjectColumns
+  width="80%"
+  mobileWidth="100%"
+  columns={2}
+  gap="30px"
+  marginBottom="40px"
+  mobileMarginBottom="40px"
+>
+
+  <ProjectImage
+    src="/images/distanceofambiguity/manySquares.jpg"
+    width="100%"
+    mobileWidth="100%"
+    caption="흐르는 사각형들1  Flowing rectangles1 / A1(594×841) print on paper"
+    marginBottom="20px"
+    mobileMarginBottom="20px"
+  />
+
+  <ProjectImage
+    src="/images/distanceofambiguity/twoSpiral.jpg"
+    width="100%"
+    mobileWidth="100%"
+    caption="두개의 나선 Two spirals / A3(297×420) print on paper"
+    marginBottom="20px"
+    mobileMarginBottom="20px"
+  />
+
+</ProjectColumns>
+
+<ProjectImage
+  src="/images/distanceofambiguity/voronoi_delaunay2.jpg"
+  alt="A distance of ambiguity"
+  caption="보로노이와 들로네 Voronoi & Delaunay / A1(841×594) print on paper"
+  width="80%"
+  mobileWidth="100%"
+  marginBottom="60px"
+  mobileMarginBottom="60px"
+/>
+
+<ProjectColumns
+  width="80%"
+  mobileWidth="100%"
+  columns={2}
+  columnWidths="2fr 1fr"
+  gap="30px"
+  marginBottom="40px"
+  mobileMarginBottom="40px"
+>
+
+  <ProjectImage
+    src="/images/distanceofambiguity/gallery_blanc00.jpg"
+    width="100%"
+    mobileWidth="100%"
+    marginBottom="20px"
+    mobileMarginBottom="20px"
+  />
+
+  <ProjectImage
+    src="/images/distanceofambiguity/gallery_blanc01.jpg"
+    width="100%"
+    mobileWidth="100%"
+    marginBottom="20px"
+    mobileMarginBottom="20px"
+  />
+
+</ProjectColumns>

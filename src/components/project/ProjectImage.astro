@@ -6,6 +6,9 @@ interface Props {
   width?: string;
   mobileWidth?: string;
   caption?: string;
+  captionAlign?: "left" | "center" | "right";
+  marginBottom?: string;
+  mobileMarginBottom?: string;
 }
 
 const {
@@ -13,22 +16,39 @@ const {
   alt = "",
   width = "100%",
   mobileWidth = "100%",
-  caption
+  caption,
+  captionAlign = "left",
+  marginBottom = "40px",
+  mobileMarginBottom = "28px"
 } = Astro.props;
 ---
 
 <figure
   class="project-image"
-  style={`--image-width: ${width}; --mobile-width: ${mobileWidth}`}
+  style={`
+  --image-width: ${width};
+  --mobile-width: ${mobileWidth};
+  --margin-bottom: ${marginBottom};
+  --mobile-margin-bottom: ${mobileMarginBottom};
+`}
 >
   <img src={src} alt={alt} />
-  {caption && <figcaption>{caption}</figcaption>}
+  {caption && (
+  <figcaption style={`text-align: ${captionAlign}`}>
+    {caption.split("\n").map((line) => (
+      <>
+        {line}
+        <br />
+      </>
+    ))}
+  </figcaption>
+)}
 </figure>
 
 <style>
   .project-image {
-    width: var(--image-width);
-    margin: 0 auto 40px;
+  width: var(--image-width);
+  margin: 0 auto var(--margin-bottom);
   }
 
   .project-image img {
@@ -44,8 +64,9 @@ const {
   }
 
 @media (max-width: 600px) {
-    .project-image {
-        width: var(--mobile-width);
-    }
+  .project-image {
+    width: var(--mobile-width);
+    margin-bottom: var(--mobile-margin-bottom);
+  }
 }
 </style>

@@ -1,0 +1,72 @@
+
+---
+interface Props {
+  columns?: 2 | 3;
+  width?: string;
+  mobileWidth?: string;
+  columnWidths?: string;
+  gap?: string;
+  mobileGap?: string;
+  marginBottom?: string;
+  mobileMarginBottom?: string;
+  mobileLayout?: "stack" | "columns";
+}
+
+const {
+  columns = 2,
+  width = "100%",
+  mobileWidth = "100%",
+  gap = "20px",
+  mobileGap = "16px",
+  marginBottom = "60px",
+  mobileMarginBottom = "40px",
+  mobileLayout = "stack",
+  columnWidths = "1fr 1fr",
+} = Astro.props;
+---
+
+<div
+  class:list={["project-columns", `mobile-${mobileLayout}`]}
+  style={`
+    --container-width: ${width};
+    --mobile-width: ${mobileWidth};
+    --column-count: ${columns};
+    --column-gap: ${gap};
+    --mobile-gap: ${mobileGap};
+    --margin-bottom: ${marginBottom};
+    --mobile-margin-bottom: ${mobileMarginBottom};
+    --column-widths: ${columnWidths};
+  `}
+>
+  <slot />
+</div>
+
+<style>
+  .project-columns {
+    display: grid;
+    grid-template-columns: var(--column-widths);
+    gap: var(--column-gap);
+    width: var(--container-width);
+    margin: 0 auto var(--margin-bottom);
+  }
+
+  .project-columns :global(> *) {
+    min-width: 0;
+  }
+
+  @media (max-width: 600px) {
+    .project-columns {
+      width: var(--mobile-width);
+      gap: var(--mobile-gap);
+      margin-bottom: var(--mobile-margin-bottom);
+    }
+
+    .mobile-stack {
+      grid-template-columns: 1fr;
+    }
+
+    .mobile-columns {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+</style>
