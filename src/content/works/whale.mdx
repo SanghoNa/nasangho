@@ -9,17 +9,44 @@ createdAt: 2016-11-15
 ---
 
 import ProjectImage from "../../components/project/ProjectImage.astro";
-
-# Project Overview
-
+import ProjectText from "../../components/project/ProjectText.astro";
 
 
 <ProjectImage
   src="/images/whale/whale.jpg"
   alt="Whale graphic"
-  width="50%"
+  width="40%"
   mobileWidth="100%"
-  caption="Experimental graphic, 2016"
+  caption="Whale, Experimental graphic, 2016"
 />
 
+<ProjectText align="center" width="40%" size="large">
+
+# Whale
+
+experimental graphic<br />
+500×500<br />
+print on paper<br />
 KSBDA Seoul International Invitational Exhibition 2016
+
+</ProjectText>
+
+
+{/* --- 주석처리, 아래는 수상 관련 처리 방법
+<ProjectText align="left" width="60%">
+
+## Awards
+
+<div class="award-item">
+
+  <img src="/images/whale/award-01.jpg" />
+
+  <div>
+    2026<br />
+    대한민국 디자인대상 우수상
+  </div>
+
+</div>
+
+</ProjectText>
+*/}

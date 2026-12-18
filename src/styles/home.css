@@ -5,7 +5,7 @@ header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  border-bottom: 1px solid var(--border-color);
+  /* border-bottom: 1px solid var(--border-color); */
 }
 
 .logo {
@@ -29,6 +29,7 @@ main {
   max-width: var(--max-width);
   margin: auto;
   padding: 0 var(--page-padding);
+  padding-top: 20px;
 }
 
 .hero {
@@ -72,7 +73,7 @@ h1 {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  border-top: 1px solid #222;
+ /* border-top: 1px solid #222; */
   padding: 25px 0;
   margin-bottom: 15px;
 }
@@ -143,7 +144,7 @@ h1 {
 
 footer {
   padding: 45px var(--page-padding);
-  border-top: 1px solid var(--border-color);
+ /* border-top: 1px solid var(--border-color); */
   display: flex;
   justify-content: space-between;
   font-size: 11px;

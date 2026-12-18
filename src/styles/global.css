@@ -7,10 +7,13 @@
 
   --page-padding: 5%;
   --max-width: 100%;
+  --font-primary: 'Spoqa Han Sans Neo', sans-serif;
 }
 
 * {
   box-sizing: border-box;
+  font-family: var(--font-primary);
+  font-weight: 400;
 }
 
 html {

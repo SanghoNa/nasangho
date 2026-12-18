@@ -1,0 +1,76 @@
+
+---
+interface Props {
+  align?: "left" | "center";
+  width?: string;
+  mobileWidth?: string;
+  size?: "normal" | "large";
+}
+
+const {
+  align = "left",
+  width = "100%",
+  mobileWidth = "100%",
+  size = "normal",
+} = Astro.props;
+---
+
+<div
+  class:list={["project-text", `align-${align}`, `size-${size}`]}
+  style={`--text-width: ${width}; --mobile-width: ${mobileWidth}`}
+>
+  <slot />
+</div>
+
+<style>
+  .project-text {
+    width: var(--text-width);
+    margin: 0 auto 60px;
+  }
+
+  .align-left {
+    text-align: left;
+  }
+
+  .align-center {
+    text-align: center;
+  }
+
+  .project-text :global(h1) {
+    font-size: 16px;
+    font-weight: 400;
+    margin: 0 0 24px;
+  }
+
+  .project-text :global(h2) {
+    font-size: 15px;
+    font-weight: 400;
+    margin: 0 0 20px;
+  }
+
+  .project-text :global(p) {
+    font-size: 14px;
+    line-height: 1.6;
+    color: #555;
+    margin: 0 0 20px;
+  }
+
+  .size-large :global(h1) {
+    font-size: 16px;
+  }
+
+  @media (max-width: 600px) {
+    .project-text {
+      width: var(--mobile-width);
+      margin-bottom: 40px;
+    }
+
+    .project-text :global(h1) {
+      font-size: 16px;
+    }
+
+    .size-large :global(h1) {
+      font-size: 16px;
+    }
+  }
+</style>
