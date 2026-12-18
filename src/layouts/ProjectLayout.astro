@@ -1,0 +1,39 @@
+
+---
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import "../styles/project.css";
+
+import "../styles/global.css";
+import "../styles/project.css";
+
+const { project } = Astro.props;
+---
+
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{project.title} — NASANGHO</title>
+    <meta name="description" content={project.description} />
+  </head>
+
+  <body>
+    <Header />
+
+    <main class="project-page">
+      <section class="project-header">
+        <p class="project-category">{project.category} / {project.year}</p>
+        <h1>{project.title}</h1>
+        <p class="project-description">{project.description}</p>
+      </section>
+
+      <article class="project-content">
+        <slot />
+      </article>
+    </main>
+
+    <Footer />
+  </body>
+</html>

@@ -1,16 +1,69 @@
+
 ---
+import "../styles/global.css";
+import "../styles/home.css";
+
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import ProjectCard from "../components/ProjectCard.astro";
+
+import { getCollection } from "astro:content";
+
+const allProjects = await getCollection("works");
+
+const projects = allProjects
+  .filter((project) => project.data.featured)
+  .sort((a, b) => {
+    return new Date(b.data.createdAt).getTime()
+      - new Date(a.data.createdAt).getTime();
+  });
+
 ---
 
 <html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width" />
+  <meta name="description" content="Sangho Na — Portfolio" />
+  <title>NASANGHO — Portfolio</title>
+</head>
+
+<body>
+
+  <Header />
+
+  <main class="main">
+
+    <section class="works-section">
+
+      <div class="section-heading">
+        <h1>SELECTED WORKS</h1>
+        <span>2024 — 2026</span>
+      </div>
+
+      <div class="project-grid" id="masonry-grid">
+        {projects.map((project) => (
+          <ProjectCard
+            project={{
+              id: project.id,
+              title: project.data.title,
+              category: project.data.category,
+              year: project.data.year,
+              description: project.data.description,
+              thumbnail: project.data.thumbnail,
+            }}
+          />
+        ))}
+      </div>
+
+    </section>
+
+  </main>
+
+  <Footer />
+
+</body>
+<script>
+  import "../scripts/masonry.js";
+</script>
 </html>

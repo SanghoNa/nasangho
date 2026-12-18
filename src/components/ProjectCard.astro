@@ -1,0 +1,109 @@
+
+---
+const { project } = Astro.props;
+---
+
+<a class="project-card" href={`/works/${project.id}`}>
+  <div class="thumbnail">
+    <img src={project.thumbnail} alt={project.title} />
+    <div class="thumbnail-title">
+      <h2>{project.title}</h2>
+      <!--  <p>{project.category} · {project.year}</p> -->
+  </div>
+  </div>
+
+  
+  
+</a>
+
+<style>
+  .project-card {
+    display: block;
+    width: 100%;
+    margin-bottom: 0;
+    color: inherit;
+    text-decoration: none;
+
+    transition:
+      left 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+      top 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  # 실제 크기 변경 중에는 애니메이션을 잠시 끔
+  :global(#masonry-grid.is-resizing) .project-card {
+    transition: none;
+  }
+
+  .thumbnail {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    background: #f8f8f6;
+  }
+
+  .thumbnail img {
+    width: 100%;
+    height: auto;
+    display: block;
+    transition: opacity 0.5s ease, transform 0.7s ease;
+  }
+
+  .project-card:hover .thumbnail {
+    background: #f8f8f6;
+  }
+
+  .project-card:hover .thumbnail img {
+    opacity: 0;
+    /* transform: scale(1.04); */
+  }
+
+  .thumbnail-title {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 90%;
+
+    transform: translate(-50%, -50%) scaleY(0);
+    opacity: 0;
+
+    color: #171717;
+    font-size: 18px;
+    font-weight: 500;
+    text-align: center;
+
+    transition:
+      opacity 0.4s ease,
+      transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+
+    pointer-events: none;
+  }
+
+  .project-card:hover .thumbnail-title {
+    opacity: 1;
+    transform: translate(-50%, -50%) scaleY(1);
+  }
+
+
+  .project-info {
+    padding-top: 12px;
+  }
+
+  h2 {
+    font-size: 15px;
+    font-weight: 500;
+    margin: 0;
+  }
+
+  p {
+    font-size: 10px;
+    color: #888;
+    margin-top: 6px;
+  }
+
+  /* 모바일 및 터치 환경 */
+  @media (hover: none) {
+    .thumbnail-title {
+      display: none;
+    }
+  }
+</style>

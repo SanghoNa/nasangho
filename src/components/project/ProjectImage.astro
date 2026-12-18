@@ -1,0 +1,51 @@
+
+---
+interface Props {
+  src: string;
+  alt?: string;
+  width?: string;
+  mobileWidth?: string;
+  caption?: string;
+}
+
+const {
+  src,
+  alt = "",
+  width = "100%",
+  mobileWidth = "100%",
+  caption
+} = Astro.props;
+---
+
+<figure
+  class="project-image"
+  style={`--image-width: ${width}; --mobile-width: ${mobileWidth}`}
+>
+  <img src={src} alt={alt} />
+  {caption && <figcaption>{caption}</figcaption>}
+</figure>
+
+<style>
+  .project-image {
+    width: var(--image-width);
+    margin: 0 auto 40px;
+  }
+
+  .project-image img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .project-image figcaption {
+    margin-top: 10px;
+    font-size: 12px;
+    color: #888;
+  }
+
+@media (max-width: 600px) {
+    .project-image {
+        width: var(--mobile-width);
+    }
+}
+</style>
