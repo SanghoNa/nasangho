@@ -8,16 +8,36 @@ featured: true
 createdAt: 2015-09-15
 ---
 
-# description
+import ProjectImage from "../../components/project/ProjectImage.astro";
+import ProjectText from "../../components/project/ProjectText.astro";
+import ProjectVideo from "../../components/project/ProjectVideo.astro";
 
-Endangered Species Sculpture
+<ProjectImage
+    src="/images/endangeredspeciessculpture_media/polarAndRhino.jpg"
+    width="60%"
+    mobileWidth="100%"
+    marginBottom="20px"
+    mobileMarginBottom="20px"
+/>
+
+<ProjectText align="left" width="60%" size="large">
+
+# Endangered Species Sculpture
 real poster (A1) x 2, virtual poster (media facade) x 2 
 
-
-Design Prism, group exhibition
-KimJongBok Gallery
+Design Prism, group exhibition <br />
+KimJongBok Gallery<br />
 2015.09.15 ~ 10. 08 
 
-coexistence of high resolution and low resolution
-coexistence of real and virtual
+coexistence of high resolution and low resolution <br />
+coexistence of real and virtual <br />
 coexistence of static and kinetic
+
+</ProjectText>
+
+
+<ProjectVideo
+  url="https://vimeo.com/226247318?fl=pl&fe=sh" 
+  width="80%" 
+  mobileWidth="100%"
+/>

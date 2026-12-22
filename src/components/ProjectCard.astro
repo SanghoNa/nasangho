@@ -12,8 +12,6 @@ const { project } = Astro.props;
   </div>
   </div>
 
-  
-  
 </a>
 
 <style>
@@ -25,8 +23,20 @@ const { project } = Astro.props;
     text-decoration: none;
 
     transition:
-      left 0.5s cubic-bezier(0.22, 1, 0.36, 1),
-      top 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    left 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    top 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.7s ease,
+    transform 0.7s ease;
+  }
+
+  .project-card.reveal-pending {
+    opacity: 0;
+    /* transform: translateY(28px); */
+  }
+
+  .project-card.is-revealed {
+    opacity: 1;
+     /* transform: translateY(0); */
   }
 
   # 실제 크기 변경 중에는 애니메이션을 잠시 끔
@@ -102,8 +112,14 @@ const { project } = Astro.props;
 
   /* 모바일 및 터치 환경 */
   @media (hover: none) {
-    .thumbnail-title {
-      display: none;
+    .project-card:active .thumbnail img {
+      opacity: 0;
+    }
+
+    .project-card:active .thumbnail-title {
+      display: block;
+      opacity: 1;
+      transform: translate(-50%, -50%) scaleY(1);
     }
   }
 </style>

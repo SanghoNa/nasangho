@@ -1,31 +1,6 @@
 
-header {
-  height: 75px;
-  padding: 0 var(--page-padding);
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  /* border-bottom: 1px solid var(--border-color); */
-}
 
-.logo {
-  font-size: 18px;
-  font-weight: 500;
-  letter-spacing: -1px;
-}
-
-nav {
-  display: flex;
-  gap: 32px;
-  font-size: 11px;
-  letter-spacing: 1px;
-}
-
-nav a:hover {
-  opacity: 0.5;
-}
-
-main {
+.home-page {
   max-width: var(--max-width);
   margin: auto;
   padding: 0 var(--page-padding);
@@ -151,6 +126,19 @@ footer {
   color: var(--text-secondary);
 }
 
+footer.reveal-pending {
+  opacity: 0;
+  transform: translateY(28px);
+}
+
+footer.is-revealed {
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    opacity 0.7s ease,
+    transform 0.7s ease;
+}
+
 @media (max-width: 1000px) {
    .project-grid {
     grid-template-columns: repeat(3, 1fr);
@@ -158,15 +146,7 @@ footer {
 }
 
 @media (max-width: 700px) {
-  header {
-    height: 65px;
-  }
-
-  nav {
-    gap: 14px;
-    font-size: 9px;
-  }
-
+  
   .hero {
     padding: 90px 0 80px;
   }

@@ -1,0 +1,57 @@
+---
+interface Props {
+  year: string;
+}
+
+const { year } = Astro.props;
+---
+
+<div class="timeline-item">
+  <div class="timeline-year">{year}</div>
+  <div class="timeline-content">
+    <slot />
+  </div>
+</div>
+
+<style>
+  .timeline-item {
+    display: grid;
+    grid-template-columns: 100px 1fr;
+    gap: 10px;
+    padding: 8px 0;
+    /* border-bottom: 1px solid #ddd; */
+  }
+
+  .timeline-year {
+    color: #888;
+    font-size: 14px;
+  }
+
+  .timeline-content {
+    color: #333;
+  }
+
+  .timeline-content :global(p) {
+    margin: 0 0 6px;
+  }
+
+  .timeline-content :global(p:last-child) {
+    margin-bottom: 0;
+  }
+
+  .timeline-content :global(strong) {
+  display: inline;
+  font-size: 14px;
+  font-weight: 500;
+  color: #171717;
+  margin-right: 10px;
+}
+
+  @media (max-width: 600px) {
+    .timeline-item {
+      grid-template-columns: 50px 1fr;
+      gap: 6px;
+      padding: 16px 0;
+    }
+  }
+</style>

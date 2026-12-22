@@ -1,4 +1,3 @@
-
 let resizeTimer;
 let currentColumnCount = 5;
 let cardColumns = [];
@@ -54,7 +53,6 @@ function masonryLayout() {
     card.style.width = `${columnWidth}px`;
   });
 
-  // 실제 카드 높이 계산
   grid.offsetHeight;
 
   cardColumns = [];
@@ -85,6 +83,59 @@ function masonryLayout() {
     `${Math.max(...columnHeights) - gap + bottomSpace}px`;
 }
 
+// 화면에 들어오는 순서대로 요소 표시
+function initReveal() {
+  const grid = document.querySelector("#masonry-grid");
+  if (!grid) return;
+
+  const cards = Array.from(grid.children);
+  const footer = document.querySelector("footer");
+
+  const elements = [...cards];
+
+  if (footer) {
+    elements.push(footer);
+  }
+
+  elements.forEach((element) => {
+    element.classList.add("reveal-pending");
+  });
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      // 실제 화면에서 위에 있는 요소부터 정렬
+      const visibleEntries = entries
+        .filter((entry) => entry.isIntersecting)
+        .sort((a, b) => {
+          const topDifference =
+            a.boundingClientRect.top - b.boundingClientRect.top;
+
+          return topDifference !== 0
+            ? topDifference
+            : a.boundingClientRect.left - b.boundingClientRect.left;
+        });
+
+      visibleEntries.forEach((entry, index) => {
+        const element = entry.target;
+
+        element.style.transitionDelay = `${index * 80}ms`;
+        element.classList.remove("reveal-pending");
+        element.classList.add("is-revealed");
+
+        observer.unobserve(element);
+      });
+    },
+    {
+      threshold: 0.05,
+      rootMargin: "0px 0px -40px 0px",
+    }
+  );
+
+  elements.forEach((element) => {
+    observer.observe(element);
+  });
+}
+
 // 이미지 로딩 완료 후 시작
 function initMasonry() {
   const grid = document.querySelector("#masonry-grid");
@@ -103,6 +154,7 @@ function initMasonry() {
     })
   ).then(() => {
     masonryLayout();
+    initReveal();
   });
 }
 
@@ -113,13 +165,11 @@ window.addEventListener("resize", () => {
   const grid = document.querySelector("#masonry-grid");
   if (!grid) return;
 
-  // 크기 변경 중에는 기존 열 배치 유지
   grid.classList.add("is-resizing");
   resizePreview();
 
   clearTimeout(resizeTimer);
 
-  // 크기 변경이 끝나면 전체 재배치
   resizeTimer = setTimeout(() => {
     grid.classList.remove("is-resizing");
     masonryLayout();

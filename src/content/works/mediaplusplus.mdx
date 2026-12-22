@@ -8,6 +8,105 @@ featured: true
 createdAt: 2013-07-10
 ---
 
-# Generative Design
+import ProjectImage from "../../components/project/ProjectImage.astro";
+import ProjectText from "../../components/project/ProjectText.astro";
+import ProjectColumns from "../../components/project/ProjectColumns.astro";
 
-graphic poster solo exhibition. CU Gallery, 2013
+<ProjectImage
+  src="/images/mediaplusplus/sphereA.jpg"
+  width="40%"
+  mobileWidth="100%"
+  marginBottom="60px"
+  mobileMarginBottom="60px"
+/>
+
+<ProjectText align="center" width="80%" size="large">
+
+Graphic poster solo exhibition
+# Media++;
+
+CU Gallery <br />
+2013
+
+</ProjectText>
+
+<ProjectColumns
+  width="80%"
+  mobileWidth="100%"
+  columns={2}
+  gap="30px"
+  marginBottom="40px"
+  mobileMarginBottom="40px"
+>
+
+  <ProjectImage
+    src="/images/mediaplusplus/sphereE.jpg"
+    width="100%"
+    mobileWidth="100%"
+    marginBottom="20px"
+    mobileMarginBottom="20px"
+  />
+
+  <ProjectImage
+    src="/images/mediaplusplus/sphereD.jpg"
+    width="100%"
+    mobileWidth="100%"
+    marginBottom="20px"
+    mobileMarginBottom="20px"
+  />
+
+</ProjectColumns>
+
+<ProjectColumns
+  width="80%"
+  mobileWidth="100%"
+  columns={2}
+  gap="30px"
+  marginBottom="40px"
+  mobileMarginBottom="40px"
+>
+
+  <ProjectImage
+    src="/images/mediaplusplus/sphereG.jpg"
+    width="100%"
+    mobileWidth="100%"
+    marginBottom="20px"
+    mobileMarginBottom="20px"
+  />
+
+  <ProjectImage
+    src="/images/mediaplusplus/sphereF.jpg"
+    width="100%"
+    mobileWidth="100%"
+    marginBottom="20px"
+    mobileMarginBottom="20px"
+  />
+
+</ProjectColumns>
+
+<ProjectColumns
+  width="80%"
+  mobileWidth="100%"
+  columns={2}
+  gap="30px"
+  marginBottom="40px"
+  mobileMarginBottom="40px"
+>
+
+  <ProjectImage
+    src="/images/mediaplusplus/sphereB.jpg"
+    width="100%"
+    mobileWidth="100%"
+    marginBottom="20px"
+    mobileMarginBottom="20px"
+  />
+
+  <ProjectImage
+    src="/images/mediaplusplus/sphereC.jpg"
+    width="100%"
+    mobileWidth="100%"
+    marginBottom="20px"
+    mobileMarginBottom="20px"
+  />
+
+</ProjectColumns>

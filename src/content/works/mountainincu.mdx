@@ -8,7 +8,94 @@ featured: true
 createdAt: 2004-11-10
 ---
 
-# Project Overview
+import ProjectImage from "../../components/project/ProjectImage.astro";
+import ProjectText from "../../components/project/ProjectText.astro";
+import ProjectColumns from "../../components/project/ProjectColumns.astro";
 
-space design for degree show 2004
+<ProjectImage
+  src="/images/mountainIncubator/mtincubator00.jpg"
+  width="80%"
+  mobileWidth="100%"
+  marginBottom="60px"
+  mobileMarginBottom="60px"
+/>
 
+<ProjectText align="center" width="80%" size="large">
+
+# Mountain Incubator
+
+6000x1200x1300 (scale 1:200) <br />
+space design for degree show 2004 <br />
+wood rock, handy coat, balsa wood, acrylic
+
+</ProjectText>
+
+<ProjectColumns
+  width="80%"
+  mobileWidth="100%"
+  columns={2}
+  gap="30px"
+  marginBottom="40px"
+  mobileMarginBottom="40px"
+>
+
+  <ProjectImage
+    src="/images/mountainIncubator/mtincubator01.jpg"
+    width="100%"
+    mobileWidth="100%"
+    marginBottom="20px"
+    mobileMarginBottom="20px"
+  />
+
+  <ProjectImage
+    src="/images/mountainIncubator/mtincubator02.jpg"
+    width="100%"
+    mobileWidth="100%"
+    marginBottom="20px"
+    mobileMarginBottom="20px"
+  />
+
+</ProjectColumns>
+
+<ProjectColumns
+  width="80%"
+  mobileWidth="100%"
+  columns={2}
+  gap="30px"
+  marginBottom="40px"
+  mobileMarginBottom="40px"
+>
+
+  <ProjectImage
+    src="/images/mountainIncubator/mtincubator03.jpg"
+    width="50%"
+    mobileWidth="100%"
+    marginBottom="20px"
+    mobileMarginBottom="20px"
+  />
+
+  <ProjectImage
+    src="/images/mountainIncubator/mtincubator04.jpg"
+    width="100%"
+    mobileWidth="100%"
+    marginBottom="20px"
+    mobileMarginBottom="20px"
+  />
+
+</ProjectColumns>
+
+<ProjectText
+    width="80%"
+    mobileWidth="100%"
+  >
+
+Mountain Incubator is a conceptual project that envisions bringing a mountain into the heart of the city.<br />
+Inspired by the spatial organization and characteristics of mountains, the project aims to evoke a variety of emotions and experiences within each distinct spatial configuration.
+
+Each part of the space is inspired by and reinterprets elements of mountain landscapes, expressing the diverse experiences and sensations encountered along a mountain journey.
+
+As a design principle, the first one or two floors of each building are designated as open public spaces. This approach challenges the conventional urban condition in which fences and boundaries often restrict public access, creating an environment where people can freely move through and across the space, much like they would when exploring a mountain.
+
+The result is a landscape of mountain-like forms spreading throughout the city.
+
+  </ProjectText>
