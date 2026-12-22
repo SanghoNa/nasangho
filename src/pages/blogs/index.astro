@@ -1,0 +1,130 @@
+
+---
+import { getCollection } from "astro:content";
+import "../../styles/global.css";
+
+const posts = (await getCollection("blogs")).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+);
+---
+
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Blog — Sangho Na</title>
+    <meta name="description" content="Notes and thoughts by Sangho Na." />
+  </head>
+
+  <body>
+    <main class="blog-page">
+      <header class="blog-header">
+        <h1>BLOG</h1>
+        <p>Notes, thoughts and experiments.</p>
+      </header>
+
+      <section class="blog-list">
+        {posts.map((post) => (
+          <a class="blog-item" href={`/blogs/${post.id}/`}>
+            {post.data.thumbnail && (
+              <div class="blog-thumbnail">
+                <img src={post.data.thumbnail} alt={post.data.title} />
+              </div>
+            )}
+
+            <div class="blog-info">
+              <p class="blog-category">{post.data.category}</p>
+              <h2>{post.data.title}</h2>
+              <p class="blog-description">{post.data.description}</p>
+              <time>
+                {post.data.pubDate.toLocaleDateString("ko-KR")}
+              </time>
+            </div>
+          </a>
+        ))}
+      </section>
+    </main>
+  </body>
+</html>
+
+<style>
+  .blog-page {
+    width: 90%;
+    max-width: 1600px;
+    margin: 0 auto;
+    padding: 60px 0;
+  }
+
+  .blog-header {
+    margin-bottom: 60px;
+  }
+
+  .blog-header h1 {
+    font-size: 32px;
+    font-weight: 500;
+    margin: 0 0 12px;
+  }
+
+  .blog-header p {
+    font-size: 14px;
+    color: #777;
+  }
+
+  .blog-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 60px 30px;
+  }
+
+  .blog-item {
+    display: block;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .blog-thumbnail {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    margin-bottom: 18px;
+  }
+
+  .blog-thumbnail img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .blog-category {
+    font-size: 11px;
+    color: #888;
+    margin-bottom: 10px;
+  }
+
+  .blog-info h2 {
+    font-size: 20px;
+    font-weight: 500;
+    margin: 0 0 10px;
+  }
+
+  .blog-description {
+    font-size: 13px;
+    color: #777;
+    line-height: 1.6;
+  }
+
+  .blog-info time {
+    display: block;
+    font-size: 11px;
+    color: #999;
+    margin-top: 15px;
+  }
+
+  @media (max-width: 600px) {
+    .blog-list {
+      grid-template-columns: 1fr;
+      gap: 40px;
+    }
+  }
+</style>
