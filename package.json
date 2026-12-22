@@ -14,5 +14,9 @@
   "dependencies": {
     "@astrojs/mdx": "^8.2.0",
     "astro": "^7.5.1"
+  },
+  "devDependencies": {
+    "@emnapi/core": "^2.0.0-beta.3",
+    "@emnapi/runtime": "^2.0.0-beta.3"
   }
 }
