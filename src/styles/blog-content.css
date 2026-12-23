@@ -1,0 +1,65 @@
+
+/* =================================
+   Blog Content Typography
+================================= */
+
+/* 기본 본문 */
+.blog-content {
+  font-size: 14px;
+  font-weight: 300;
+  line-height: 1.8;
+}
+
+/* 제목 공통 */
+.blog-content h1,
+.blog-content h2,
+.blog-content h3 {
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+/* H1 */
+.blog-content h1 {
+  font-size: 18px;
+}
+
+/* H2 */
+.blog-content h2 {
+  font-size: 16px;
+}
+
+/* H3 */
+.blog-content h3 {
+  font-size: 14px;
+}
+
+/* 문단 */
+.blog-content p {
+  font-size: 14px;
+  font-weight: 300;
+  line-height: 1.8;
+  margin: 0 0 24px;
+}
+
+/* 목록 */
+.blog-content ul,
+.blog-content ol,
+.blog-content li {
+  font-size: 14px;
+  font-weight: 300;
+  line-height: 1.8;
+}
+
+/* 인용문 */
+.blog-content blockquote {
+  font-size: 14px;
+  font-weight: 300;
+  line-height: 1.8;
+}
+
+/* 이미지 설명 */
+.blog-content figcaption {
+  font-size: 12px;
+  font-weight: 300;
+  line-height: 1.6;
+}
